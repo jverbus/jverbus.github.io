@@ -17,7 +17,6 @@ hide_title: true
     <nav class="profile-links" id="contact" aria-label="Contact and profiles">
       <ul id="conversations-heading">
         <li><a href="mailto:james.verbus@gmail.com">Email</a></li>
-        <li><a href="{{ '/cv/' | relative_url }}">CV</a></li>
         <li><a href="https://scholar.google.com/citations?user=_ksEziAAAAAJ">Google Scholar</a></li>
         <li><a href="https://github.com/jverbus">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/jamesverbus/">LinkedIn</a></li>

@@ -13,6 +13,7 @@ exclude:
   - ".bundle"
   - "vendor"
   - "scripts"
+  - "assets/files/JamesVerbus_final_resume.pdf"
 highlighter: rouge
 
 # Site metadata

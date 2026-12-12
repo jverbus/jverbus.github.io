@@ -9,7 +9,7 @@ og_image_height: 630
 last_modified_at: 2026-12-11
 ---
 
-[Google Scholar](https://scholar.google.com/citations?user=_ksEziAAAAAJ&sortby=pubdate) (>30 papers, >10k citations) · [Curriculum vitae]({{ '/cv/' | relative_url }})
+[Google Scholar](https://scholar.google.com/citations?user=_ksEziAAAAAJ&sortby=pubdate) (>30 papers, >10k citations)
 
 {% for section in site.data.publications.sections %}
 {% if section.id == 'selected-publications' %}<div id="posters" aria-hidden="true"></div>{% endif %}

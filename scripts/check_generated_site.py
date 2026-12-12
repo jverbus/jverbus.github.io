@@ -33,7 +33,6 @@ SITE_ORIGIN = "https://jverbus.github.io"
 LOCAL_HOSTS = {urlsplit(SITE_ORIGIN).netloc}
 REQUIRED_INDEXABLE_PATHS = {
     "/",
-    "/cv/",
     "/open-source/",
     "/open-source/isolation-forest/",
     "/posts/",
@@ -107,6 +106,7 @@ BLOCKED_ARTIFACTS = (
     "scripts",
     "vendor",
     ".bundle",
+    "assets/files/JamesVerbus_final_resume.pdf",
 )
 SOF_MARKERS = {
     0xC0,

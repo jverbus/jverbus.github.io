@@ -74,10 +74,6 @@ with `markdown="1"` and blank lines around the table so it works without JavaScr
 ## Academic records
 
 Edit `_data/publications.yml` and the corresponding BibTeX files in `assets/files/` together.
-The CV uses the same publication and patent records and reads talks from `_data/videos.yml`.
-After a CV change, print the production build's `/cv/` on Letter paper without browser headers
-or footers. Verify the two-page layout and absolute links in `assets/files/James-Verbus-CV.pdf`.
-The historical résumé is unlinked and is not the current CV.
 
 ## CI
 
