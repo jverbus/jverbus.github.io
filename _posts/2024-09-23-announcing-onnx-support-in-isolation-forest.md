@@ -1,12 +1,12 @@
 ---
 layout: post
 title: "Announcing ONNX Support in Isolation Forest"
-description: "Exporting standard Isolation Forest models trained in Spark for inference with a compatible ONNX runtime."
-og_image: "/assets/images/social/2024-09-23-announcing-onnx-support-in-isolation-forest-1200x630.jpg"
-og_image_alt: "Announcing ONNX Support in Isolation Forest"
+description: "The ONNX converter lets us score a standard Isolation Forest model trained in Spark without starting a Spark job."
+og_image: "/assets/images/social/onnx.jpg"
+og_image_alt: "Conversion of a trained Spark Isolation Forest model to ONNX"
 og_image_width: 1200
 og_image_height: 630
-last_modified_at: 2026-09-17
+last_modified_at: 2026-12-11
 categories: ["AI and Machine Learning"]
 tags: [LinkedIn, machine learning, isolation forest, ONNX, open source]
 related:
@@ -14,7 +14,7 @@ related:
   - /2019/08/13/open-source-isolation-forest-spark-scala/
 ---
 
-![ONNX support architecture for LinkedIn isolation forest]({{ '/assets/images/isolation_forest_onnx.png' | relative_url }}){: width="1280" height="720" style="width:90%; display: block; margin-left: 0;" }
+[![ONNX support architecture for LinkedIn isolation forest]({{ '/assets/images/isolation_forest_onnx.png' | relative_url }}){: width="1280" height="720" }]({{ '/assets/images/isolation_forest_onnx.png' | relative_url }} "Open full-size figure"){: .figure-link }
 
 We added an [ONNX](https://onnx.ai/) converter so models trained with the Spark/Scala library can be scored without starting a Spark job.
 

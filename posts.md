@@ -3,10 +3,8 @@ layout: page
 title: Writing
 permalink: /posts/
 description: "Technical articles and workshop notes by James Verbus."
-last_modified_at: 2026-09-06
+last_modified_at: 2026-12-11
 ---
-
-<p class="home-intro">Technical posts and workshop notes.</p>
 
 {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% for year_group in posts_by_year %}

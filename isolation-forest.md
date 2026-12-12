@@ -3,11 +3,11 @@ layout: page
 title: Isolation Forest
 description: "Distributed Isolation Forest and Extended Isolation Forest for Spark, with ONNX export for standard Isolation Forest models."
 permalink: /open-source/isolation-forest/
-og_image: "/assets/images/social/2026-03-18-announcing-extended-isolation-forest-support-1200x630.jpg"
-og_image_alt: "Extended Isolation Forest support for the open-source isolation-forest library"
+og_image: "/assets/images/social/eif.jpg"
+og_image_alt: "Standard and Extended Isolation Forest score maps for two clusters"
 og_image_width: 1200
 og_image_height: 630
-last_modified_at: 2026-09-17
+last_modified_at: 2026-12-11
 ---
 
 <div class="project-hero">
@@ -21,7 +21,7 @@ last_modified_at: 2026-09-17
   </div>
 </div>
 
-I built `linkedin/isolation-forest` at LinkedIn for distributed anomaly detection in Spark. Extended Isolation Forest support was added in March 2026.
+I built `linkedin/isolation-forest` at LinkedIn for distributed anomaly detection in Spark. In March 2026 I added Extended Isolation Forest. <a href="{{ '/2026/03/18/announcing-extended-isolation-forest-support/#try-it-live' | relative_url }}">Compare the two score maps</a> or see the <a href="{{ '/2026/03/18/announcing-extended-isolation-forest-support/#benchmark-results' | relative_url }}">benchmark results</a>.
 
 <div class="post-list" role="list">
   {% for item in site.data.open_source.core_items %}

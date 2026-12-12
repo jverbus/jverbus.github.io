@@ -2,12 +2,12 @@
 layout: post
 title: "Reinforcement Learning for Orbital Transfers at the 2026 AI Winter School (Brown University)"
 date: 2026-01-09
-last_modified_at: 2026-09-19
-description: "Training PPO policies for orbital transfers and comparing their trajectories and delta-v with a Hohmann baseline."
-og_image: "/assets/images/2026-ai-winter-school-banner.png"
-og_image_alt: "2026 AI Winter School banner from the Brown University Department of Physics"
-og_image_width: 1024
-og_image_height: 530
+last_modified_at: 2026-12-11
+description: "One policy used 125 impulses to approach the target orbit. How did its trajectory and total Δv compare with a two-burn Hohmann transfer?"
+og_image: "/assets/images/social/orbit.jpg"
+og_image_alt: "An elliptical Hohmann transfer between two circular orbits"
+og_image_width: 1200
+og_image_height: 630
 math: true
 categories:
   - AI and Machine Learning
@@ -23,11 +23,11 @@ related:
   - /2025/02/10/brown-physics-ai-winter-school-workshop/
 ---
 
-<img src="{{ '/assets/images/2026-ai-winter-school-banner.png' | relative_url }}" alt="2026 AI Winter School banner — Brown University Department of Physics, Center for the Fundamental Physics of the Universe, January 6–9, 2026" width="1024" height="530" loading="eager" decoding="async" fetchpriority="high">
+In one [saved simulation](https://github.com/jverbus/jverbus.github.io/blob/05561bf052e4e3639ec245c9cdbeee61e02fb585/assets/files/2026_01_09_James_Verbus_Brown_AI_Winter_School_RL_Orbital_Transfers.ipynb) from my workshop at Brown, the spacecraft finished at a radius of 1.5990, just short of the target radius of 1.6. The discrete reinforcement learning policy had applied 125 impulses and used about three times the Δv of a two-burn Hohmann transfer.
 
 At the 2026 AI Winter School, hosted by the Center for the Fundamental Physics of the Universe at Brown University, I led a 2.5-hour hands-on workshop on reinforcement learning for orbital transfers.
 
-I used a two-body transfer with a known analytic solution so we could compare learned policies with the Hohmann baseline. The [notebook](#code) contains the environment, training procedure, and example outputs.
+A spacecraft in an eccentric orbit can cross the target radius twice per revolution. I chose a two-body problem with an analytic solution so we could check how closely the learned policies approached a circular orbit and how much Δv they used. The [notebook](#code) contains the environment, training procedure, and example outputs.
 
 ## Control Problem
 
@@ -193,11 +193,11 @@ The two burns and transfer time are:
 
 The comparisons use total Δv, circularization error, and burn history.
 
-<img src="{{ '/assets/images/rl-orbital-hohmann-trajectory.png' | relative_url }}" alt="Hohmann transfer trajectory: the transfer ellipse touching the inner start orbit and the outer target orbit" width="708" height="711" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/rl-orbital-hohmann-trajectory.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/rl-orbital-hohmann-trajectory.png' | relative_url }}" alt="Hohmann transfer trajectory: the transfer ellipse touching the inner start orbit and the outer target orbit" width="708" height="711" loading="lazy" decoding="async"></a>
 
 *The transfer ellipse touches the initial circular orbit at `r1` and the target orbit at `r2`.*
 
-<img src="{{ '/assets/images/rl-orbital-hohmann-verification.png' | relative_url }}" alt="Verification plots for the simulated Hohmann transfer: radius versus time rising to the target, two thrust impulses showing the burn-coast-burn structure, and cumulative delta-v matching the ideal total" width="1411" height="911" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/rl-orbital-hohmann-verification.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/rl-orbital-hohmann-verification.png' | relative_url }}" alt="Verification plots for the simulated Hohmann transfer: radius versus time rising to the target, two thrust impulses showing the burn-coast-burn structure, and cumulative delta-v matching the ideal total" width="1411" height="911" loading="lazy" decoding="async"></a>
 
 *Radius history, the two impulses, and accumulated Δv for the simulated Hohmann transfer.*
 
@@ -209,6 +209,8 @@ The second Hohmann burn is applied on the first simulation step at or after the 
 
 The Gymnasium environment held the physics fixed and varied the control interface:
 
+<div class="table-scroll" role="region" aria-label="Control problem" tabindex="0" markdown="1">
+
 | Component | Implementation |
 | --- | --- |
 | **Observation** | Normalized `r`, `vr`, `vt`, target angular-momentum error, target energy error, previous action |
@@ -216,6 +218,8 @@ The Gymnasium environment held the physics fixed and varied the control interfac
 | **Continuous action** | throttle in `[-1, 1]`, mapped to a signed tangential Δv impulse |
 | **Success criteria** | tolerances on <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>&#x7c;</mo><mi>r</mi><mo>-</mo><msub><mi>r</mi><mn>2</mn></msub><mo>&#x7c;</mo></mrow></math></span>, <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>&#x7c;</mo><msub><mi>v</mi><mi>r</mi></msub><mo>&#x7c;</mo></mrow></math></span>, and <span class="math-inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>&#x7c;</mo><mi>L</mi><mo>-</mo><msup><mi>L</mi><mo>*</mo></msup><mo>&#x7c;</mo></mrow></math></span> |
 | **Failure criteria** | crash/escape radius or episode timeout |
+
+</div>
 
 The dense reward used a combined energy/angular-momentum error:
 
@@ -263,7 +267,9 @@ The reward also included fuel and ignition/switching penalties, a one-time bonus
 
 For each policy, the notebook plots the trajectory, radius, radial velocity, thrust impulses, and cumulative Δv. Its mission report includes the burn count or active-thrust steps and closest-to-target statistics for comparison with the Hohmann transfer.
 
-These diagnostics can reveal several failure modes:
+In the notebook’s saved 500-step evaluations, the discrete policy used a total Δv of 0.6250. The continuous policy applied thrust on 114 steps, used a total Δv of 1.4175 and finished at a radius of 1.5943. The analytic transfer required 0.2066 in the same normalized units. The initial network weights and orbital angle vary from one training run to the next.
+
+The trajectory and thrust plots help distinguish several cases.
 
 - **Repeated corrections:** A discrete policy may reach the target through many small prograde and retrograde impulses, satisfying the orbit tolerances while using excessive Δv.
 - **Continuous small impulses:** A continuous policy may keep orbital errors small by applying throttle almost continuously. The accumulated Δv reveals the cost of these corrections.
@@ -295,6 +301,8 @@ rerun
 **Notebook note:** The [final custom experiment](https://github.com/jverbus/jverbus.github.io/blob/05561bf052e4e3639ec245c9cdbeee61e02fb585/assets/files/2026_01_09_James_Verbus_Brown_AI_Winter_School_RL_Orbital_Transfers.ipynb) has a saved configuration printout that differs from the settings in its setup cell. Rerun the experiment to regenerate consistent output, and set a training seed before comparing parameter choices. The saved discrete and continuous policy reports remain available as examples.
 
 ## Materials
+
+<a class="figure-link" href="{{ '/assets/images/2026-ai-winter-school-banner.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/2026-ai-winter-school-banner.png' | relative_url }}" alt="2026 AI Winter School banner — Brown University Department of Physics, Center for the Fundamental Physics of the Universe, January 6–9, 2026" width="1024" height="530" loading="lazy" decoding="async"></a>
 
 - <span id="workshop-recording" aria-hidden="true"></span>[Workshop Recording](https://www.youtube.com/watch?v=BdPzEhGc7Cw)
 - <span id="slides" aria-hidden="true"></span>[Slides (PDF)]({{ '/assets/files/2026-01-09%20-%20James%20Verbus%20-%20Brown%20AI%20Winter%20School%20-%20Reinforcement%20Learning%20for%20Orbital%20Transfers.pdf' | relative_url }})

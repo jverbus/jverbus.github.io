@@ -1,10 +1,10 @@
 ---
 layout: post
 title: "Detecting AI-Generated Profile Photos"
-description: "Detecting StyleGAN-generated profile photos using compact image embeddings."
-last_modified_at: 2026-09-17
-og_image: "/assets/images/social/2023-06-20-detecting-ai-generated-profile-photos-1200x630.jpg"
-og_image_alt: "Detecting AI-Generated Profile Photos"
+description: "Why does the average of 400 StyleGAN2 faces still look like a face?"
+last_modified_at: 2026-12-11
+og_image: "/assets/images/social/stylegan.jpg"
+og_image_alt: "Averages of 400 StyleGAN2 faces and 400 real profile photos"
 og_image_width: 1200
 og_image_height: 630
 categories: ["AI and Machine Learning"]
@@ -23,7 +23,7 @@ My team worked with Professor Hany Farid at UC Berkeley to develop detectors bas
 
 In the StyleGAN2 average below, the eyes, nose, and mouth remain recognizable because they occupy similar positions across images. The real-photo average shows more variation in alignment and framing.
 
-<img src="{{ '/assets/images/gan-detection-average-faces.jpg' | relative_url }}" alt="Average of 400 StyleGAN2 faces appearing sharp next to the blurry average of 400 real profile photos, with reconstruction visualizations below" width="652" height="673" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/gan-detection-average-faces.jpg' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/gan-detection-average-faces.jpg' | relative_url }}" alt="Average of 400 StyleGAN2 faces appearing sharp next to the blurry average of 400 real profile photos, with reconstruction visualizations below" width="652" height="673" loading="lazy" decoding="async"></a>
 
 *Averaging 400 StyleGAN2 faces (left) produces a sharp composite; averaging 400 real profile photos (right) produces a blur. The bottom row visualizes reconstruction behavior from a compact embedding learned on synthetic faces. (Figure 1 of the paper.)*
 
@@ -32,7 +32,7 @@ In the StyleGAN2 average below, the eyes, nose, and mouth remain recognizable be
 
 We learned a 128-dimensional linear embedding using principal components analysis (PCA) on a few thousand StyleGAN faces. Reconstruction errors were lower for StyleGAN images than for real profile photos.
 
-<img src="{{ '/assets/images/gan-detection-reconstruction-error.png' | relative_url }}" alt="Histograms comparing reconstruction error distributions for StyleGAN faces and real profile photos across StyleGAN1, StyleGAN2, and StyleGAN3" width="673" height="1314" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/gan-detection-reconstruction-error.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/gan-detection-reconstruction-error.png' | relative_url }}" alt="Histograms comparing reconstruction error distributions for StyleGAN faces and real profile photos across StyleGAN1, StyleGAN2, and StyleGAN3" width="673" height="1314" loading="lazy" decoding="async"></a>
 
 *Reconstruction-error distributions for StyleGAN faces (blue) and real profile photos (orange), using learned linear embeddings for StyleGAN1, StyleGAN2, and StyleGAN3. (Figure 3 of the paper.)*
 
@@ -41,7 +41,7 @@ Reconstruction error can be thresholded to classify an image. [Logistic regressi
 ## Generalization to other generators
 {: #the-generator-landscape }
 
-<img src="{{ '/assets/images/gan-detection-synthesis-engines.jpg' | relative_url }}" alt="Grid of representative synthetic faces produced by StyleGAN1, StyleGAN2, StyleGAN3, Generated.photos, and Stable Diffusion" width="1309" height="1048" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/gan-detection-synthesis-engines.jpg' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/gan-detection-synthesis-engines.jpg' | relative_url }}" alt="Grid of representative synthetic faces produced by StyleGAN1, StyleGAN2, StyleGAN3, Generated.photos, and Stable Diffusion" width="1309" height="1048" loading="lazy" decoding="async"></a>
 
 *Representative synthetic faces from five generation engines: StyleGAN1, StyleGAN2, StyleGAN3, Generated.photos, and Stable Diffusion. (Figure 2 of the paper.)*
 

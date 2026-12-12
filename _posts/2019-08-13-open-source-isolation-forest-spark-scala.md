@@ -1,10 +1,10 @@
 ---
 layout: post
 title: "Open Source: Spark/Scala Isolation Forest Library"
-description: "Why we built a distributed Isolation Forest implementation for detecting unusual account activity at LinkedIn."
-last_modified_at: 2026-09-18
-og_image: "/assets/images/social/2019-08-13-open-source-isolation-forest-spark-scala-1200x630.jpg"
-og_image_alt: "Open Source: Spark/Scala Isolation Forest Library"
+description: "An unusual cluster in a plot of daily activity led us to accounts running automation tools at LinkedIn."
+last_modified_at: 2026-12-11
+og_image: "/assets/images/social/spark.jpg"
+og_image_alt: "Daily Isolation Forest scores plotted against account activity at LinkedIn"
 og_image_width: 1200
 og_image_height: 630
 categories: ["AI and Machine Learning"]
@@ -15,7 +15,9 @@ related:
   - /2021/09/02/using-deep-learning-to-detect-abusive-sequences-of-member-activity/
 ---
 
-I open-sourced this Scala/Spark implementation of isolation forests in 2019. The LinkedIn Anti-Abuse AI team used it in production to find unusual account activity for investigation.
+When we plotted each active LinkedIn member’s daily Isolation Forest score against their activity volume, a small group of accounts stood out above the main population. One account would perform about thirty actions at a steady rate, pause, then start again. Another reached about the same daily volume in shorter, more frequent bursts.
+
+I developed the Spark/Scala implementation of Isolation Forest we used for this analysis and open-sourced it in 2019. Our Anti-Abuse AI team at LinkedIn used it in production to find unusual account activity for investigation.
 
 ## Why we used unsupervised learning
 {: #why-unsupervised-learning-fits-anti-abuse }
@@ -30,7 +32,7 @@ The Isolation Forest algorithm, introduced by [Liu, Ting, and Zhou in 2008](http
 
 Outliers typically require fewer random splits to isolate than points in dense regions of the feature space. In a two-dimensional example from one of my talks, isolating an inlier took 11 splits, while isolating an outlier took 5. The anomaly score is derived from the mean path length across the ensemble. Averaging over many random trees reduces the sampling variance of that estimate.
 
-<img src="{{ '/assets/images/isolation-forest-tree.png' | relative_url }}" alt="Diagram of an isolation tree where an outlier reaches a leaf in few splits near the root while an inlier requires a much deeper path" width="1024" height="611" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/isolation-forest-tree.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/isolation-forest-tree.png' | relative_url }}" alt="Diagram of an isolation tree where an outlier reaches a leaf in few splits near the root while an inlier requires a much deeper path" width="1024" height="611" loading="lazy" decoding="async"></a>
 
 *An example isolation tree. The outlier reaches a leaf after fewer splits than the inlier. (Figure from my LinkedIn Engineering blog post.)*
 
@@ -61,27 +63,27 @@ val dataWithScores = isolationForestModel.transform(data)
 ## Automation detection at LinkedIn
 {: #catching-automation-in-the-wild }
 
-I first used the library for automation detection at LinkedIn. Plotting each active member’s daily score against activity volume revealed a sparse region above the main population. Review of accounts in that region identified a group using automation tools.
+My first application of the library was automation detection. When we reviewed the accounts in the highlighted region of the plot below, we found members using automation tools.
 
-<img src="{{ '/assets/images/isolation-forest-normal-day.jpg' | relative_url }}" alt="Scatter plot of isolation forest score versus number of user actions for all active members on a normal day, with a highlighted cluster of real members using automation tools" width="1280" height="720" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/isolation-forest-normal-day.jpg' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/isolation-forest-normal-day.jpg' | relative_url }}" alt="Scatter plot of isolation forest score versus number of user actions for all active members on a normal day, with a highlighted cluster of real members using automation tools" width="1280" height="720" loading="lazy" decoding="async"></a>
 
 *A normal day: every active member, plotted by isolation forest score against activity volume. The highlighted cluster is real members using automation tools with similar behavior. (Slide from my Spark + AI Summit 2020 talk.)*
 
-The reviewed accounts had repeated activity patterns: one fired bursts of about thirty actions at a constant rate, paused, then repeated; another ran smaller, more frequent bursts adding up to similar volume.
+The two time series below show the bursts from the accounts I described above.
 
-<img src="{{ '/assets/images/isolation-forest-automation-bursts.jpg' | relative_url }}" alt="Two time series of automated user actions showing repeated bursts of roughly thirty actions at a constant rate" width="1280" height="720" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/isolation-forest-automation-bursts.jpg' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/isolation-forest-automation-bursts.jpg' | relative_url }}" alt="Two time series of automated user actions showing repeated bursts of roughly thirty actions at a constant rate" width="1280" height="720" loading="lazy" decoding="async"></a>
 
 *Repeated bursts of activity in two accounts from the highlighted cluster. (Slide from my Spark + AI Summit 2020 talk.)*
 
 On an attack day, a tight cluster of fake accounts appeared with very high and nearly identical scores, consistent with coordinated automation, even though activity volumes varied by an order of magnitude across the cluster.
 
-<img src="{{ '/assets/images/isolation-forest-attack-day-highlighted.jpg' | relative_url }}" alt="Scatter plot from a fake account attack day with the fake account cluster highlighted in red at very high isolation forest score above the normal population" width="1276" height="720" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/isolation-forest-attack-day-highlighted.jpg' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/isolation-forest-attack-day-highlighted.jpg' | relative_url }}" alt="Scatter plot from a fake account attack day with the fake account cluster highlighted in red at very high isolation forest score above the normal population" width="1276" height="720" loading="lazy" decoding="async"></a>
 
 *Attack day: a coordinated fake account attack appears as a tight cluster, highlighted in red, at very high score, even though its activity volumes overlap the normal population below. (Slide from my Fighting Abuse @Scale 2019 talk.)*
 
 Individual accounts kept their activity modest, only tens of actions over the whole day, with randomized delays between requests. In this attack, the learned score separated the cluster even though its activity volume overlapped that of other accounts.
 
-<img src="{{ '/assets/images/isolation-forest-attack-accounts.jpg' | relative_url }}" alt="Two time series of automated user actions from attack accounts showing low daily volumes accumulated with randomized timing between requests" width="1280" height="720" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/isolation-forest-attack-accounts.jpg' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/isolation-forest-attack-accounts.jpg' | relative_url }}" alt="Two time series of automated user actions from attack accounts showing low daily volumes accumulated with randomized timing between requests" width="1280" height="720" loading="lazy" decoding="async"></a>
 
 *Two accounts from the attack cluster, with low daily activity volumes and randomized delays between requests. (Slide from my Spark + AI Summit 2020 talk.)*
 

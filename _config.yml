@@ -13,12 +13,13 @@ exclude:
   - ".bundle"
   - "vendor"
   - "scripts"
+  - "assets/files/JamesVerbus_final_resume.pdf"
 highlighter: rouge
 
 # Site metadata
 title: James Verbus
-tagline: "AI systems for adversarial environments."
-default_og_image: /assets/images/social/site-default-2026-1200x630.png
+tagline: "AI and physics"
+default_og_image: /assets/images/social/james-verbus.jpg
 default_og_image_width: 1200
 default_og_image_height: 630
 author:

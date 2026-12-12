@@ -1,34 +1,55 @@
 selected_work:
-  - area: ML Engineering
+  - area: Software
     year: "2019–2026"
     anchor: projects-heading
-    title: Isolation forest for Spark/Scala
+    title: Isolation Forest for Apache Spark
     url: /open-source/isolation-forest/
-    description: "Distributed training and scoring with Isolation Forest and Extended Isolation Forest."
+    description: "The Scala library distributes training and scoring across a Spark cluster. We used it at LinkedIn to find groups of accounts with unusual activity."
     links:
-      - label: EIF update
-        url: /2026/03/18/announcing-extended-isolation-forest-support/
       - label: Code
         url: https://github.com/linkedin/isolation-forest
+      - label: Interactive maps
+        url: /2026/03/18/announcing-extended-isolation-forest-support/#try-it-live
+      - label: Benchmarks
+        url: /2026/03/18/announcing-extended-isolation-forest-support/#benchmark-results
+      - label: EIF release
+        url: /2026/03/18/announcing-extended-isolation-forest-support/
 
-  - area: AI Research
+  - area: Research
     year: "2024"
     anchor: research-heading
     title: Finding AI-generated faces in the wild
     url: /2024/08/15/finding-ai-generated-faces-in-the-wild/
-    description: "Detecting synthetic faces from GAN and diffusion generators, including generators withheld from training."
+    description: "We trained a detector on faces from six GAN and diffusion models and tested it on faces from four more."
     context: CVPR Workshop on Media Forensics
+    links:
+      - label: Paper
+        url: /assets/files/porcile2024-finding-ai-generated-faces-in-the-wild.pdf
+      - label: Poster
+        url: /assets/files/CVPRW_poster_2024.pdf
 
-  - area: AI Engineering
+  - area: Engineering
     year: "2021"
-    title: Deep learning for abusive activity sequences
+    title: Detecting profile scrapers from request sequences
     url: /2021/09/02/using-deep-learning-to-detect-abusive-sequences-of-member-activity/
-    description: "Detecting low-volume scrapers from the order and timing of their requests."
+    description: "Beibei Wang and I used the order and timing of requests to detect scrapers whose daily activity looked much like ordinary browsing."
     context: LinkedIn Engineering
+    links:
+      - label: Talk
+        url: https://www.youtube.com/watch?v=4iX2agE3YWE
+      - label: Patent
+        url: https://patents.google.com/patent/US11936682B2
 
   - area: Physics
     year: "2016"
     title: Calibrating the LUX dark matter experiment
     url: /2016/08/18/calibrating-the-lux-dark-matter-experiment/
-    description: "Measuring the charge and light response of liquid xenon to low-energy nuclear recoils using D-D neutron scattering in LUX."
+    description: "We used the scattering angle of neutrons in liquid xenon to measure the ionization yield of nuclear recoils down to 0.7 keV."
     context: Brown University · LUX
+    links:
+      - label: Thesis
+        url: https://repository.library.brown.edu/studio/item/bdr:674209/
+      - label: Calibration paper
+        url: https://arxiv.org/abs/1608.05381
+      - label: Explore scattering angles
+        url: /2016/08/18/calibrating-the-lux-dark-matter-experiment/#kinematics-live

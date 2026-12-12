@@ -5,9 +5,6 @@
     <nav class="nav-global" aria-label="Primary">
       <div class="nav-global-bar">
         <a class="logo" href="{{ nav.logo_url | relative_url }}">{{ site.title }}</a>
-        <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-          <span class="sr-only">Menu</span>
-        </button>
       </div>
 
       <ul id="primary-navigation" class="nav-links">
@@ -21,7 +18,7 @@
           {% endif %}
 
           <li class="{{ item.id }}{% if is_active %} active{% endif %}">
-            <a href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}{% if item.id == 'videos' and page.url == '/' %} id="talks-heading"{% endif %}>{% if item.id == 'videos' %}Talks{% else %}{{ item.label }}{% endif %}</a>
+            <a href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}{% if item.id == 'videos' and page.url == '/' %} id="talks-heading"{% endif %}>{{ item.label }}</a>
           </li>
         {% endfor %}
       </ul>
