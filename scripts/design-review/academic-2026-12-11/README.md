@@ -31,6 +31,12 @@ The source and review notes for the editorial decisions are in
   the two rendered pages and checked the PDF links for local test hosts.
 - Compared all four rendered tables, code, MathML, image sources and external article
   links with the baseline. The tables differ only in formatting whitespace between tags.
+- GitHub reported the Link Check workflow disabled for inactivity. A local HTTP check of
+  73 external destinations returned 66 HTTP 200s, four IEEE 202s, two 403s (ACM and
+  MarkTechPost) and a timeout (Analytics Drift). All eight LinkedIn checks passed.
+  Crossref confirmed all six DOI records, including titles and pages for the four new
+  links. Lychee now checks IEEE and ACM DOIs there. The two older press links matched
+  indexed articles, but the live HTTP check could not confirm them.
 
 ## Maintenance
 
