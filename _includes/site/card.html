@@ -3,7 +3,7 @@
   {% assign card_classes = card_classes | append: " " | append: include.card_class %}
 {% endif %}
 
-{% assign card_clickable = include.card_clickable | default: "auto" %}
+{% assign card_clickable = include.card_clickable | default: "off" %}
 
 {% assign card_image = include.image %}
 {% if card_image %}
@@ -36,7 +36,9 @@
 
 <article class="{{ card_classes }}" role="listitem" data-card-clickable="{{ card_clickable }}">
   {% if card_image %}
+    {% if card_url %}<a href="{{ card_url | escape }}"{% if include.link_target %} target="{{ include.link_target }}" rel="{{ include.link_rel }}"{% endif %} aria-label="{{ include.title | escape }}">{% endif %}
     <img class="{{ include.image_class | default: 'video-list-thumb' }}" src="{{ card_image }}" alt="{{ include.image_alt | default: '' }}" loading="{{ include.image_loading | default: 'lazy' }}" decoding="async"{% if image_width and image_height %} width="{{ image_width }}" height="{{ image_height }}"{% endif %}>
+    {% if card_url %}</a>{% endif %}
     <div class="{{ include.content_class | default: 'video-list-content' }}">
   {% endif %}
 
@@ -47,7 +49,7 @@
   {% if include.title %}
     <h3 class="post-list-title">
       {% if card_url %}
-        <a href="{{ card_url }}"{% if include.link_target %} target="{{ include.link_target }}"{% endif %}{% if include.link_rel %} rel="{{ include.link_rel }}"{% endif %}>{{ include.title }}</a>
+        <a href="{{ card_url | escape }}"{% if include.link_target %} target="{{ include.link_target }}"{% endif %}{% if include.link_rel %} rel="{{ include.link_rel }}"{% endif %}>{{ include.title }}</a>
       {% else %}
         {{ include.title }}
       {% endif %}
@@ -73,7 +75,7 @@
 
       {% if include.authors and include.authors != empty %}
         {% if has_description_line %}<br>{% endif %}
-        {{ include.authors | join: ", " | escape }}
+        {{ include.authors | join: ", " | escape | replace: "J.R. Verbus", "<strong>J.R. Verbus</strong>" }}
         {% assign has_description_line = true %}
       {% endif %}
 
@@ -105,7 +107,7 @@
             {% unless item_link_is_external %}
               {% assign item_link_url = item_link_url | relative_url %}
             {% endunless %}
-            <a href="{{ item_link_url | escape }}"{% if item_link.target %} target="{{ item_link.target | escape }}"{% endif %}{% if item_link.rel %} rel="{{ item_link.rel | escape }}"{% endif %}>{{ item_link.label | default: item_link.url | escape }}</a>{% unless forloop.last %} · {% endunless %}
+            <a href="{{ item_link_url | escape }}"{% if item_link.label == 'BibTeX' %} download aria-label="Download BibTeX for {{ include.title | escape }}"{% endif %}{% if item_link.target %} target="{{ item_link.target | escape }}"{% endif %}{% if item_link.rel %} rel="{{ item_link.rel | escape }}"{% endif %}>{{ item_link.label | default: item_link.url | escape }}</a>{% unless forloop.last %} · {% endunless %}
           {% endif %}
         {% endfor %}
       {% endif %}

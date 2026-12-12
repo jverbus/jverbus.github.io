@@ -5,7 +5,7 @@ require "fileutils"
 SOURCE = "."
 POSTS_DIR = File.join(SOURCE, "_posts")
 POST_EXT = "md"
-DEFAULT_OG_IMAGE = "/assets/images/social/2016-08-18-calibrating-the-lux-dark-matter-experiment-1200x630.jpg"
+DEFAULT_OG_IMAGE = "/assets/images/social/james-verbus.jpg"
 DEFAULT_OG_IMAGE_WIDTH = 1200
 DEFAULT_OG_IMAGE_HEIGHT = 630
 
@@ -37,7 +37,7 @@ task :post do
   categories = ENV["categories"] || "[]"
   description = ENV["description"] || clean_title
   og_image = ENV["og_image"] || DEFAULT_OG_IMAGE
-  og_image_alt = ENV["og_image_alt"] || clean_title
+  og_image_alt = ENV["og_image_alt"] || (og_image == DEFAULT_OG_IMAGE ? "James Verbus working on the LUX detector" : clean_title)
   og_image_width = ENV["og_image_width"] || DEFAULT_OG_IMAGE_WIDTH
   og_image_height = ENV["og_image_height"] || DEFAULT_OG_IMAGE_HEIGHT
 

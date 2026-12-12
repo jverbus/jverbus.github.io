@@ -1,10 +1,10 @@
 ---
 layout: post
 title: "Extended Isolation Forest for Distributed Spark/Scala Anomaly Detection"
-description: "Adding Extended Isolation Forest to the Spark/Scala library and comparing it with the reference implementation."
-last_modified_at: 2026-09-19
-og_image: "/assets/images/social/2026-03-18-announcing-extended-isolation-forest-support-1200x630.jpg"
-og_image_alt: "Extended Isolation Forest for distributed Spark/Scala anomaly detection"
+description: "How random hyperplane splits change the anomaly scores in the Spark library, with comparisons on 13 benchmark datasets."
+last_modified_at: 2026-12-11
+og_image: "/assets/images/social/eif.jpg"
+og_image_alt: "Score maps for two clusters using standard and Extended Isolation Forest"
 og_image_width: 1200
 og_image_height: 630
 categories: ["AI and Machine Learning"]
@@ -14,7 +14,9 @@ related:
   - /2024/09/23/announcing-onnx-support-in-isolation-forest/
 ---
 
-I added **Extended Isolation Forest (EIF)** to LinkedIn’s open-source Spark/Scala `isolation-forest` library. EIF uses the same path-length anomaly score as standard Isolation Forest, with random-hyperplane splits in place of single-feature splits.
+When I added **Extended Isolation Forest (EIF)** to LinkedIn’s Spark/Scala `isolation-forest` library, my initial benchmark results differed from the reference implementation. The discrepancy came down to what happens when a split sends every training point to the same side. My version tried another split. The reference implementation kept the empty leaf.
+
+EIF uses the same path-length anomaly score as standard Isolation Forest, with random-hyperplane splits in place of single-feature splits.
 
 <p>
   <a href="https://github.com/linkedin/isolation-forest" aria-label="Open isolation-forest on GitHub">
@@ -71,15 +73,15 @@ At `extensionLevel = 0`, each EIF split uses one coordinate, but the implementat
 
 These library-generated heatmaps compare standard Isolation Forest (left) with fully extended EIF (right) on three synthetic datasets.
 
-![Single blob heatmap: Standard Isolation Forest vs Extended Isolation Forest]({{ '/assets/images/single_blob_heatmap.svg' | relative_url }})
+[![Single blob heatmap: Standard Isolation Forest vs Extended Isolation Forest]({{ '/assets/images/single_blob_heatmap.svg' | relative_url }})]({{ '/assets/images/single_blob_heatmap.svg' | relative_url }} "Open full-size figure"){: .figure-link }
 
 *Single blob: EIF produces more radial score contours where standard IF shows axis-aligned artifacts.*
 
-![Two blobs heatmap: Standard Isolation Forest vs Extended Isolation Forest]({{ '/assets/images/two_blobs_heatmap.svg' | relative_url }})
+[![Two blobs heatmap: Standard Isolation Forest vs Extended Isolation Forest]({{ '/assets/images/two_blobs_heatmap.svg' | relative_url }})]({{ '/assets/images/two_blobs_heatmap.svg' | relative_url }} "Open full-size figure"){: .figure-link }
 
 *Two blobs: EIF produces fewer ghost-like score artifacts between and around the clusters.*
 
-![Sinusoid heatmap: Standard Isolation Forest vs Extended Isolation Forest]({{ '/assets/images/sinusoid_heatmap.svg' | relative_url }})
+[![Sinusoid heatmap: Standard Isolation Forest vs Extended Isolation Forest]({{ '/assets/images/sinusoid_heatmap.svg' | relative_url }})]({{ '/assets/images/sinusoid_heatmap.svg' | relative_url }} "Open full-size figure"){: .figure-link }
 
 *Sinusoid: EIF better tracks the non-axis-aligned data distribution.*
 
@@ -101,6 +103,8 @@ In a [separate sweep on Ionosphere](https://github.com/linkedin/isolation-forest
 
 Fully extended EIF improved Ionosphere and Satellite, had similar AUROC on Arrhythmia and Cardio, and performed worse on Mulcross and HTTP.
 
+<div class="table-scroll benchmark-table" role="region" aria-label="Isolation Forest benchmark scores" tabindex="0" markdown="1">
+
 | Dataset | Dim | Standard IF AUROC | Standard IF AUPRC | Fully extended EIF AUROC | Fully extended EIF AUPRC |
 |---|---:|---:|---:|---:|---:|
 | Ionosphere | 33 | 0.84 | 0.80 | 0.91 | 0.88 |
@@ -110,16 +114,18 @@ Fully extended EIF improved Ionosphere and Satellite, had similar AUROC on Arrhy
 | Mulcross | 4 | 0.99 | 0.85 | 0.94 | 0.44 |
 | HTTP (KDDCUP99) | 3 | 0.9997 | 0.93 | 0.994 | 0.38 |
 
+</div>
+
 The [full benchmark table](https://github.com/linkedin/isolation-forest/blob/9de37cdcd0a1e8c9892f3ce9cfcd5da2f165cf3d/README.md#performance-and-benchmarks) includes AUROC, AUPRC, standard errors, and comparisons with Liu et al. and the reference Python EIF implementation at both extension endpoints.
 
 ## Implementation and validation
 {: #validating-ai-produced-code-with-evidence }
 
-Much of the implementation was AI-assisted. I compared the generated code with the EIF reference implementation using [heatmaps](#seeing-the-difference), [benchmark results](#benchmark-results), and edge-case tests. An early version retried degenerate splits to avoid empty partitions, while the reference implementation allowed zero-size leaves. The benchmark mismatch exposed this difference.
+Much of the implementation was AI-assisted. I compared the generated code with the EIF reference implementation using [heatmaps](#seeing-the-difference), [benchmark results](#benchmark-results), and edge-case tests. The zero-size leaves that accounted for the initial benchmark discrepancy are one of the cases covered by the tests.
 
 Spark 4.x save/load tests exposed another problem: the Avro-backed representation did not preserve the hyperplane weights at full double precision.
 
-The checked-in tests cover training and scoring, parameter validation, persistence, and saved-model structure. They also exercise zero contamination, sparse hyperplane invariants, zero-size leaves, feature-dimension checks, and constant-feature cases.
+The checked-in tests cover training and scoring, parameter validation, persistence, and saved-model structure. They also exercise zero contamination, sparse hyperplane invariants, feature-dimension checks, and constant-feature cases.
 
 I also ran a separate local edge-case study covering hyperparameter sweeps, contamination behavior, seed reproducibility, save/load equality, low-dimensional data, constant and all-constant features, and tiny datasets. All **61** checks passed; the saved output is linked in [PR #79](https://github.com/linkedin/isolation-forest/pull/79).
 

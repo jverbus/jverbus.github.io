@@ -7,6 +7,7 @@ sections:
     link_rel: noopener
     items:
       - date: "2026"
+        workshop: true
         published: "2026-01-09"
         title: "Brown AI Winter School 2026: Reinforcement Learning for Orbital Transfers"
         url: "https://www.youtube.com/watch?v=BdPzEhGc7Cw"
@@ -19,6 +20,7 @@ sections:
         venue: "AI Winter School 2026, Center for the Fundamental Physics of the Universe at Brown University."
 
       - date: "2025"
+        workshop: true
         published: "2025-02-10"
         title: "Brown AI Winter School 2025: Exploring LLMs and RAG"
         url: "https://www.youtube.com/watch?v=3Ra9vuHEh7U&list=PL21yWP3gTVmo7gfqS1y0GSeB5ypla8kvi&index=5"
@@ -26,6 +28,9 @@ sections:
         image_alt: "Workshop video thumbnail for LLM and RAG workshop"
         summary: "A 2.5-hour workshop on using LLMs and retrieval-augmented generation with physics papers."
         details: "We queried LUX papers and Brown theses using a hosted model and a Llama model running in Colab, then inspected the retrieved passages."
+        links:
+          - label: "Workshop notes and materials"
+            url: "/2025/02/10/brown-physics-ai-winter-school-workshop/"
         venue: "AI Winter School 2025, Center for the Fundamental Physics of the Universe at Brown University."
 
       - date: "2021"
@@ -42,7 +47,7 @@ sections:
         image: "https://i.ytimg.com/vi/sFRrFWYNAUI/hqdefault.jpg"
         image_alt: "YouTube video thumbnail for unsupervised abuse detection"
         summary: "Using Isolation Forest to detect automated account activity at LinkedIn."
-        venue: "Spark+AI Summit 2020."
+        venue: "Spark+AI Summit."
 
       - date: "2019"
         title: "Fighting Abuse @Scale: Preventing Abuse Using Unsupervised Learning"

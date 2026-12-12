@@ -1,0 +1,65 @@
+---
+layout: page
+title: Curriculum vitae
+permalink: /cv/
+hide_title: true
+description: Selected work, publications, patents and teaching of James Verbus, Ph.D.
+last_modified_at: 2026-12-11
+---
+
+<div class="cv">
+  <h1 class="entry-title">James R. Verbus</h1>
+  <p class="cv-download"><a href="{{ '/assets/files/James-Verbus-CV.pdf' | relative_url }}" download>Download CV (PDF)</a></p>
+  <p class="cv-contact">
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> ·
+    <a href="{{ '/' | relative_url }}">jverbus.github.io</a> ·
+    <a href="https://scholar.google.com/citations?user=_ksEziAAAAAJ">Google Scholar</a> ·
+    <a href="https://orcid.org/0000-0002-5812-022X">ORCID</a>
+  </p>
+
+  <h2>Experience and education</h2>
+  <p>Ten years of experience in machine learning and AI, including work on abuse detection at LinkedIn.</p>
+  <p><strong>LinkedIn</strong> · Former Senior Staff Machine Learning Engineer<br>
+  Developed models to detect abusive automation and profile scraping. Worked with Hany Farid at UC Berkeley on the detection of synthetic profile photos.</p>
+  <p><strong>Brown University</strong> · Ph.D. in Physics, 2016<br>
+  Led the experimental design, underground operations and analysis for the D-D nuclear recoil calibration of the LUX dark matter experiment.</p>
+  {% assign thesis = site.data.publications.sections | where: "id", "phd-thesis" | first %}
+  <p>Dissertation · <a href="{{ thesis.items.first.url }}">{{ thesis.items.first.title | escape }}</a></p>
+
+  <h2>Software</h2>
+  <p><a href="{{ '/open-source/isolation-forest/' | relative_url }}">Isolation Forest for Apache Spark</a> · 2019–2026<br>
+  Created the distributed Scala implementation and added support for Extended Isolation Forest.</p>
+
+  <h2>Teaching at Brown University</h2>
+  <ul>
+    {% for talk in site.data.videos.sections.first.items %}
+      {% if talk.workshop %}
+        <li><a href="{{ talk.links.first.url | relative_url }}">{{ talk.title | escape }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+
+  <h2>Selected talks</h2>
+  <ul>
+    {% for talk in site.data.videos.sections.first.items %}
+      {% unless talk.workshop %}
+        <li><a href="{{ talk.url | escape }}">{{ talk.title | escape }}</a><br>
+          {{ talk.venue | remove: "." | escape }}, {{ talk.date }}</li>
+      {% endunless %}
+    {% endfor %}
+  </ul>
+
+  {% for section in site.data.publications.sections %}
+    {% if section.id == 'selected-publications' or section.id == 'patents' %}
+      <h2 id="{{ section.id }}">{{ section.title }}</h2>
+      <ul>
+        {% for item in section.items %}
+          <li><a href="{% if item.url contains '://' %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}">{{ item.title | escape }}</a><br>
+            {{ item.authors | join: ", " | escape | replace: "J.R. Verbus", "<strong>J.R. Verbus</strong>" }} ·
+            {% if item.venue %}<em>{{ item.venue | escape }}</em>{% else %}{{ item.meta | default: item.links.first.label | escape }}{% endif %} ({{ item.date }}).</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endfor %}
+  <p class="cv-contact">Updated {{ page.last_modified_at | date: '%B %-d, %Y' }}</p>
+</div>

@@ -1,9 +1,33 @@
-items:
-  - label: "Open Source"
-    title: "Isolation Forest"
-    url: "/open-source/isolation-forest/"
-    image: "/assets/images/isolation_forest.svg"
-    image_alt: "Isolation forest project logo"
-    image_width: 331
-    image_height: 326
-    description: "Distributed Isolation Forest and Extended Isolation Forest for Spark, with ONNX export for standard Isolation Forest models."
+sections:
+  - title: Software
+    items:
+      - title: Isolation Forest for Apache Spark
+        url: /open-source/isolation-forest/
+        image: /assets/images/isolation_forest.svg
+        image_alt: "Isolation Forest project logo"
+        image_width: 331
+        image_height: 326
+        description: "The Scala library trains and scores Isolation Forest and Extended Isolation Forest models on Spark. Standard models can also be exported to ONNX."
+
+  - title: Interactive demonstrations
+    items:
+      - title: Isolation Forest and Extended Isolation Forest
+        url: /2026/03/18/announcing-extended-isolation-forest-support/#try-it-live
+        description: "Add points to a dataset and compare the anomaly scores from axis-aligned and angled splits."
+      - title: Orbital transfers
+        url: /2026/01/09/brown-physics-ai-winter-school-workshop/#fly-it-live
+        description: "Fly from one circular orbit to another or watch the two burns of a Hohmann transfer."
+      - title: Neutron scattering in liquid xenon
+        url: /2016/08/18/calibrating-the-lux-dark-matter-experiment/#kinematics-live
+        description: "Move the two interaction sites to see how much energy a neutron transfers to the first xenon nucleus."
+
+  - title: Teaching materials
+    items:
+      - title: Reinforcement learning for orbital transfers
+        url: /2026/01/09/brown-physics-ai-winter-school-workshop/
+        description: "Brown AI Winter School 2026. Train a PPO policy and compare its orbit and total Δv with the analytic solution."
+        materials: /2026/01/09/brown-physics-ai-winter-school-workshop/#materials
+      - title: Retrieval-augmented generation with physics papers
+        url: /2025/02/10/brown-physics-ai-winter-school-workshop/
+        description: "Brown AI Winter School 2025. Query LUX papers and Brown theses, then trace the answers back to the retrieved passages."
+        materials: /2025/02/10/brown-physics-ai-winter-school-workshop/#materials

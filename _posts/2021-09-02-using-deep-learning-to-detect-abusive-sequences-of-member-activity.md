@@ -1,10 +1,10 @@
 ---
 layout: post
 title: "Using deep learning to detect abusive sequences of member activity"
-description: "Detecting logged-in profile scrapers from the order and timing of their requests."
-last_modified_at: 2026-09-17
-og_image: "/assets/images/social/2021-09-02-using-deep-learning-to-detect-abusive-sequences-of-member-activity-1200x630.jpg"
-og_image_alt: "Using deep learning to detect abusive sequences of member activity"
+description: "Two accounts can view similar numbers of profiles and leave very different sequences of requests."
+last_modified_at: 2026-12-11
+og_image: "/assets/images/social/sequences.jpg"
+og_image_alt: "Request grids for a member browsing profiles and a scraper"
 og_image_width: 1200
 og_image_height: 630
 categories: ["AI and Machine Learning"]
@@ -28,7 +28,7 @@ Request sequences can help identify automation used for fake accounts, account t
 
 We modeled the ordered requests from an account, including the requests around each profile view: logins, searches, messages, settings changes, and page resources.
 
-<img src="{{ '/assets/images/activity-sequence-construction.png' | relative_url }}" alt="Bursts of profile views on a distinct-profile-identifier versus time plot, expanded into a colored sequence of request types over time with the time between requests captured" width="1024" height="538" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/activity-sequence-construction.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/activity-sequence-construction.png' | relative_url }}" alt="Bursts of profile views on a distinct-profile-identifier versus time plot, expanded into a colored sequence of request types over time with the time between requests captured" width="1024" height="538" loading="lazy" decoding="async"></a>
 
 *A mock burst of profile views and the request sequence surrounding it. The time gaps between requests are supplied to the model separately. (Figure from my LinkedIn Engineering blog post.)*
 
@@ -40,13 +40,13 @@ The standardized request paths form a sequence of tokens, analogous to the words
 
 The grid shows 200 consecutive requests, twenty per row, colored by how common each request is. Here is a legitimate member browsing the site:
 
-<img src="{{ '/assets/images/activity-sequence-legit-member.png' | relative_url }}" alt="Grid of 200 encoded requests from a legitimate member showing varied colors and heterogeneous patterns" width="900" height="368" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/activity-sequence-legit-member.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/activity-sequence-legit-member.png' | relative_url }}" alt="Grid of 200 encoded requests from a legitimate member showing varied colors and heterogeneous patterns" width="900" height="368" loading="lazy" decoding="async"></a>
 
 *Request-path tokens for 200 consecutive requests from a legitimate member, colored by request frequency. (Figure 2 from our LinkedIn Engineering article.)*
 
 And here is a scraper:
 
-<img src="{{ '/assets/images/activity-sequence-scraper.png' | relative_url }}" alt="Grid of 200 encoded requests from a scraper showing almost uniformly common requests with little variation" width="900" height="368" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/activity-sequence-scraper.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/activity-sequence-scraper.png' | relative_url }}" alt="Grid of 200 encoded requests from a scraper showing almost uniformly common requests with little variation" width="900" height="368" loading="lazy" decoding="async"></a>
 
 *The same visualization for this scraper is dominated by common request types, with little variation. (Figure 3 from our LinkedIn Engineering article.)*
 
@@ -59,7 +59,7 @@ The classifier has separate request-path and timing branches. The request-path b
 
 The timing branch processes the inter-request time gaps. After the path and timing representations are concatenated, an LSTM models longer-range dependencies across the account's activity window. A final dense layer produces an abuse score.
 
-<img src="{{ '/assets/images/activity-sequence-architecture.png' | relative_url }}" alt="Architecture diagram: encoded request path sequence through embeddings and convolutions, time deltas through preprocessing, concatenated into an LSTM and classification layer producing an abuse score" width="900" height="516" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/activity-sequence-architecture.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/activity-sequence-architecture.png' | relative_url }}" alt="Architecture diagram: encoded request path sequence through embeddings and convolutions, time deltas through preprocessing, concatenated into an LSTM and classification layer producing an abuse score" width="900" height="516" loading="lazy" decoding="async"></a>
 
 *Request-path and timing branches of the sequence classifier. (Figure 4 from our LinkedIn Engineering article.)*
 
@@ -72,7 +72,7 @@ We used the production [Isolation Forest]({{ '/2019/08/13/open-source-isolation-
 
 We evaluated the initial proof-of-concept model on data collected well after the training period, retaining the natural class balance.
 
-<img src="{{ '/assets/images/activity-sequence-results.png' | relative_url }}" alt="Slide showing LSTM score distributions on an unbalanced out-of-time test dataset, with non-scrapers concentrated at low scores and scrapers concentrated in the high-score tail" width="1920" height="1080" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/activity-sequence-results.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/activity-sequence-results.png' | relative_url }}" alt="Slide showing LSTM score distributions on an unbalanced out-of-time test dataset, with non-scrapers concentrated at low scores and scrapers concentrated in the high-score tail" width="1920" height="1080" loading="lazy" decoding="async"></a>
 
 *Score distributions for the out-of-time test set. The scraper labels came from Isolation Forest; the figure also distinguishes accounts with high Isolation Forest scores. (Slide 34 from my Scale AI talk.)*
 
@@ -83,7 +83,7 @@ In the highlighted high-score bins, accounts labeled as scrapers outnumbered acc
 
 The model also produces activity sequence embeddings that can be used to group accounts with similar request patterns for investigation.
 
-<img src="{{ '/assets/images/activity-sequence-embeddings.png' | relative_url }}" alt="Slide showing a two-dimensional projection of activity sequence embeddings, with non-scrapers, scrapers, and high-score scrapers forming visible clusters" width="1920" height="1080" loading="lazy" decoding="async">
+<a class="figure-link" href="{{ '/assets/images/activity-sequence-embeddings.png' | relative_url }}" title="Open full-size figure"><img src="{{ '/assets/images/activity-sequence-embeddings.png' | relative_url }}" alt="Slide showing a two-dimensional projection of activity sequence embeddings, with non-scrapers, scrapers, and high-score scrapers forming visible clusters" width="1920" height="1080" loading="lazy" decoding="async"></a>
 
 *A two-dimensional projection of activity sequence embeddings, colored by the non-scraper and scraper label groups. (Slide from my Scale AI talk.)*
 

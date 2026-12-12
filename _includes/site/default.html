@@ -23,9 +23,10 @@
 {% include site/footer.html %}
 </div><!-- page -->
 
-{% include site/nav-menu-script.html %}
-{% include site/card-links-script.html %}
-{% include site/heading-anchors-script.html %}
-{% include site/table-scroll-script.html %}
+{% if page.layout == 'post' %}
+  {% include site/heading-anchors-script.html %}
+{% elsif page.url == '/posts/' %}
+  {% include site/card-links-script.html %}
+{% endif %}
 </body>
 </html>

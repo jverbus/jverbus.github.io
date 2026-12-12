@@ -11,12 +11,14 @@ Checks intended to run after `bundle exec jekyll build`:
 - substantive pages are reachable through ordinary HTML links
 - internal links do not point through legacy redirects
 - local Open Graph images exist and match declared dimensions
+- JSON-LD parses, demo scripts match roots, and table regions contain tables
 """
 
 from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 import struct
 import sys
@@ -31,6 +33,7 @@ SITE_ORIGIN = "https://jverbus.github.io"
 LOCAL_HOSTS = {urlsplit(SITE_ORIGIN).netloc}
 REQUIRED_INDEXABLE_PATHS = {
     "/",
+    "/cv/",
     "/open-source/",
     "/open-source/isolation-forest/",
     "/posts/",
@@ -139,11 +142,42 @@ class GeneratedHTMLParser(HTMLParser):
         self.robots: list[str] = []
         self.ids: set[str] = set()
         self.og_images: list[OgImage] = []
+        self.json_ld: list[str] = []
+        self.in_json_ld = False
+        self.demo_roots: list[str] = []
+        self.demo_scripts: list[str] = []
+        self.table_regions: list[bool] = []
+        self.div_stack: list[bool] = []
+
+    def handle_data(self, data: str) -> None:
+        if self.in_json_ld:
+            self.json_ld[-1] += data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script":
+            self.in_json_ld = False
+        if tag == "div" and self.div_stack:
+            self.div_stack.pop()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attrs_by_name = {name.lower(): value or "" for name, value in attrs}
 
         tag_name = tag.lower()
+        if tag_name == "script":
+            self.in_json_ld = attrs_by_name.get("type") == "application/ld+json"
+            if self.in_json_ld:
+                self.json_ld.append("")
+            src = urlsplit(attrs_by_name.get("src", "")).path
+            if src.endswith("-demo.js"):
+                self.demo_scripts.append(Path(src).stem)
+        if tag_name == "div":
+            self.demo_roots.extend(key[5:] for key in attrs_by_name if key.startswith("data-") and key.endswith("-demo"))
+            scroll_region = "table-scroll" in attrs_by_name.get("class", "").split()
+            self.div_stack.append(scroll_region)
+            if scroll_region:
+                self.table_regions.append(False)
+        if tag_name == "table" and any(self.div_stack):
+            self.table_regions[-1] = True
 
         for attr_name in ("href", "src"):
             value = attrs_by_name.get(attr_name, "").strip()
@@ -588,6 +622,15 @@ def check_internal_links(site_dir: Path, local_hosts: set[str]) -> list[str]:
     for html_path in sorted(site_dir.rglob("*.html")):
         parser = parse_html(html_path)
         parsed_by_path[html_path.resolve()] = parser
+        for block in parser.json_ld:
+            try:
+                json.loads(block)
+            except json.JSONDecodeError as exc:
+                errors.append(f"{rel(html_path, site_dir)} has invalid JSON-LD: {exc}")
+        if sorted(parser.demo_roots) != sorted(parser.demo_scripts):
+            errors.append(f"{rel(html_path, site_dir)} has mismatched demo roots and scripts")
+        if not all(parser.table_regions):
+            errors.append(f"{rel(html_path, site_dir)} has a scroll region without a rendered table")
         for ref in parser.local_refs:
             candidates = resolve_site_candidates(site_dir, html_path, ref, local_hosts)
             if not candidates:

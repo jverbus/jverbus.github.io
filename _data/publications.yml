@@ -1,5 +1,6 @@
 sections:
-  - title: Selected Publications
+  - title: Selected papers
+    id: selected-publications
     items:
       - date: "2024"
         title: "Finding AI-Generated Faces in the Wild"
@@ -10,12 +11,20 @@ sections:
           - "S. Mundra"
           - "J.R. Verbus"
           - "H. Farid"
-        venue: "CVPR Workshop on Media Forensics"
+        venue: "CVPR Workshop on Media Forensics, pp. 4297–4305"
         links:
           - label: "Paper"
             url: "/assets/files/porcile2024-finding-ai-generated-faces-in-the-wild.pdf"
           - label: "arXiv:2311.08577"
             url: "https://arxiv.org/abs/2311.08577"
+          - label: Poster
+            url: /assets/files/CVPRW_poster_2024.pdf
+          - label: Article
+            url: /2024/08/15/finding-ai-generated-faces-in-the-wild/
+          - label: DOI
+            url: https://doi.org/10.1109/CVPRW63382.2024.00433
+          - label: BibTeX
+            url: /assets/files/porcile2024.bib
 
       - date: "2023"
         title: "Exposing GAN-Generated Profile Photos from Compact Embeddings"
@@ -26,10 +35,18 @@ sections:
           - "S. Marvaniya"
           - "J.R. Verbus"
           - "H. Farid"
-        venue: "CVPR Workshop on Media Forensics"
+        venue: "CVPR Workshop on Media Forensics, pp. 884–892"
         links:
           - label: "Paper"
             url: "/assets/files/mundra2023-exposing-gan-generated-profile-photos-from-compact-embeddings.pdf"
+          - label: Poster
+            url: /assets/files/CVPRW_poster_2023.pdf
+          - label: Article
+            url: /2023/06/20/detecting-ai-generated-profile-photos/
+          - label: DOI
+            url: https://doi.org/10.1109/CVPRW59228.2023.00095
+          - label: BibTeX
+            url: /assets/files/mundra2023.bib
 
       - date: "2023"
         title: "Integrity 2023: Integrity in Social Networks and Media"
@@ -47,10 +64,14 @@ sections:
           - "J.R. Verbus"
           - "M.N. Tek"
           - "A. McCosker"
-        venue: "ACM International Conference on Web Search and Data Mining (WSDM)"
+        venue: "ACM International Conference on Web Search and Data Mining (WSDM), pp. 1269–1270"
         links:
           - label: "Paper"
             url: "https://dl.acm.org/doi/abs/10.1145/3539597.3572704"
+          - label: DOI
+            url: https://doi.org/10.1145/3539597.3572704
+          - label: BibTeX
+            url: /assets/files/integrity2023.bib
 
       - date: "2017"
         title: "Proposed low-energy absolute calibration of nuclear recoils in a dual-phase noble element TPC using D-D neutron scattering kinematics"
@@ -60,10 +81,14 @@ sections:
           - "C.A. Rhyne"
           - "D.C. Malling"
           - "et al."
-        venue: "Nuclear Instruments and Methods A"
+        venue: "Nuclear Instruments and Methods in Physics Research A 851, pp. 68–81"
         links:
           - label: "arXiv:1608.05309"
             url: "https://arxiv.org/abs/1608.05309"
+          - label: DOI
+            url: https://doi.org/10.1016/j.nima.2017.01.053
+          - label: BibTeX
+            url: /assets/files/verbus2017.bib
 
       - date: "2016"
         title: "Low-energy (0.7-74 keV) nuclear recoil calibration of the LUX dark matter experiment using D-D neutron scattering kinematics"
@@ -73,8 +98,13 @@ sections:
         links:
           - label: "arXiv:1608.05381"
             url: "https://arxiv.org/abs/1608.05381"
+          - label: Article
+            url: /2016/08/18/calibrating-the-lux-dark-matter-experiment/
+          - label: BibTeX
+            url: /assets/files/lux2016.bib
 
   - title: Ph.D. Thesis
+    id: phd-thesis
     items:
       - date: "2016"
         title: "An Absolute Calibration of Sub-1 keV Nuclear Recoils in Liquid Xenon Using D-D Neutron Scattering Kinematics in the LUX Detector"
@@ -85,6 +115,8 @@ sections:
         links:
           - label: "Brown Digital Repository"
             url: "https://repository.library.brown.edu/studio/item/bdr:674209/"
+          - label: BibTeX
+            url: /assets/files/verbus2016.bib
 
       - date: "2016"
         title: "Ph.D. Thesis Defense Slides"
@@ -92,6 +124,7 @@ sections:
         venue: "Brown University Physics Ph.D. defense presentation"
 
   - title: Patents
+    id: patents
     items:
       - date: "2025"
         title: "Identifying Coordinated Malicious Activities Using Sequences of Requests"
@@ -131,19 +164,8 @@ sections:
           - label: "Patent"
             url: "https://patents.google.com/patent/US11936682B2"
 
-  - title: Posters
-    items:
-      - date: "2024"
-        title: "Finding AI-Generated Faces in the Wild (Poster)"
-        url: "/assets/files/CVPRW_poster_2024.pdf"
-        venue: "CVPR Workshop on Media Forensics"
-
-      - date: "2023"
-        title: "Exposing GAN-Generated Profile Photos from Compact Embeddings (Poster)"
-        url: "/assets/files/CVPRW_poster_2023.pdf"
-        venue: "CVPR Workshop on Media Forensics"
-
   - title: LinkedIn Engineering
+    id: linkedin-engineering
     items:
       - date: "LinkedIn Pulse · 2024"
         title: "Announcing ONNX Support in LinkedIn's Open Source Isolation Forest"

@@ -1,8 +1,8 @@
 ---
 layout: page
 title: Home
-description: "James Verbus: AI and physics. Work on AI for abuse detection, anomaly detection, and the LUX dark matter experiment."
-last_modified_at: 2026-09-17
+description: "James Verbus. Machine learning for abuse detection at LinkedIn, open-source software for Apache Spark, and nuclear recoil calibration in LUX."
+last_modified_at: 2026-12-11
 hide_title: true
 ---
 
@@ -11,12 +11,13 @@ hide_title: true
     <h1 id="profile-name">James Verbus</h1>
     <p class="profile-field">AI and physics</p>
     <div class="profile-bio" id="throughline-heading">
-      <p>I have ten years of experience in machine learning and AI, including building models to detect bots and abusive automation. I also developed the open-source <a href="{{ '/open-source/isolation-forest/' | relative_url }}">Spark/Scala isolation-forest library</a>.</p>
-      <p>Before that, I earned my Ph.D. in physics at Brown, working on calibration of the <a href="{{ '/2016/08/18/calibrating-the-lux-dark-matter-experiment/' | relative_url }}">LUX dark matter detector</a>.</p>
+      <p>At LinkedIn, I built machine learning models to detect bots and profile scrapers. I also developed the open-source <a href="{{ '/open-source/isolation-forest/' | relative_url }}">Isolation Forest library for Apache Spark</a>.</p>
+      <p>For my Ph.D. in physics at Brown University, I led the D-D nuclear recoil calibration program for the <a href="{{ '/2016/08/18/calibrating-the-lux-dark-matter-experiment/' | relative_url }}">LUX dark matter experiment</a>.</p>
     </div>
     <nav class="profile-links" id="contact" aria-label="Contact and profiles">
       <ul id="conversations-heading">
         <li><a href="mailto:james.verbus@gmail.com">Email</a></li>
+        <li><a href="{{ '/cv/' | relative_url }}">CV</a></li>
         <li><a href="https://scholar.google.com/citations?user=_ksEziAAAAAJ">Google Scholar</a></li>
         <li><a href="https://github.com/jverbus">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/jamesverbus/">LinkedIn</a></li>

@@ -1,6 +1,4 @@
-{% assign editorial_post_urls = '/2016/08/18/calibrating-the-lux-dark-matter-experiment/,/2019/08/13/open-source-isolation-forest-spark-scala/,/2021/09/02/using-deep-learning-to-detect-abusive-sequences-of-member-activity/,/2023/06/20/detecting-ai-generated-profile-photos/,/2024/08/15/finding-ai-generated-faces-in-the-wild/,/2024/09/23/announcing-onnx-support-in-isolation-forest/,/2025/02/10/brown-physics-ai-winter-school-workshop/,/2026/01/09/brown-physics-ai-winter-school-workshop/,/2026/03/18/announcing-extended-isolation-forest-support/' | split: ',' %}
-{% assign editorial_post = false %}
-{% if editorial_post_urls contains page.url %}{% assign editorial_post = true %}{% endif %}
+{% assign castle_url = '/2016/10/07/insight-castle-compromised-account-detection/' %}
 <article class="unit-article layout-post">
   <div class="unit-inner unit-article-inner">
     <div class="content">
@@ -19,13 +17,7 @@
             {% assign reading_minutes = word_count | plus: 199 | divided_by: 200 %}
             {% assign published_day = page.date | date: '%Y-%m-%d' %}
             {% assign updated_day = page.last_modified_at | date: '%Y-%m-%d' %}
-            {% if page.url == '/2016/10/07/insight-castle-compromised-account-detection/' or editorial_post == false %}
-            <p class="post-date">
-              <time title="{{ page.date | date_to_xmlschema }}" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-              <span aria-hidden="true">·</span>
-              <span>{{ reading_minutes }} min read</span>
-            </p>
-            {% elsif page.last_modified_at and updated_day != published_day %}
+            {% if page.url != castle_url and page.last_modified_at and updated_day != published_day %}
             <p class="post-date">
               <span>Originally published <time title="{{ page.date | date_to_xmlschema }}" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></span>
               <span aria-hidden="true">·</span>
@@ -40,8 +32,10 @@
               <span>{{ reading_minutes }} min read</span>
             </p>
             {% endif %}
-            {% if page.description %}
-            <p class="post-summary">{{ page.description }}</p>
+            {% assign introduction = page.introduction %}
+            {% if page.url == castle_url %}{% assign introduction = page.description %}{% endif %}
+            {% if introduction %}
+            <p class="post-summary">{{ introduction | escape }}</p>
             {% endif %}
           </div><!-- unit-inner -->
         </div><!-- unit-head -->
@@ -74,7 +68,8 @@
           </section>
           {% endif %}
 
-          {% include site/post-cta.html editable=editorial_post %}
+          {% if page.url == castle_url %}
+          {% include site/post-cta.html %}
 
           <div class="meta">
             {% if page.categories and page.categories != empty %}
@@ -103,17 +98,20 @@
             </ul>
             {% endif %}
           </div><!-- meta -->
+          {% endif %}
         </div><!-- entry-content -->
       </div><!-- bd -->
 
+      {% comment %}Preserve the original article and its two incoming navigation entries.{% endcomment %}
+      {% if page.url == castle_url or page.previous.url == castle_url or page.next.url == castle_url %}
       <footer class="unit-foot">
         <div class="unit-inner unit-foot-inner">
           <nav class="pagination" aria-label="Post navigation">
             <ul>
-              {% if page.previous %}
+              {% if page.url == castle_url or page.previous.url == castle_url %}
               <li class="prev"><a class="internal" rel="prev" href="{{ page.previous.url | relative_url }}" title="View {{ page.previous.title }}">&larr; {{ page.previous.title }}</a></li>
               {% endif %}
-              {% if page.next %}
+              {% if page.url == castle_url or page.next.url == castle_url %}
               <li class="next"><a class="internal" rel="next" href="{{ page.next.url | relative_url }}" title="View {{ page.next.title }}">{{ page.next.title }} &rarr;</a></li>
               {% endif %}
             </ul>
@@ -121,6 +119,7 @@
           <!-- back-to-top link is grouped in the global footer -->
         </div>
       </footer>
+      {% endif %}
     </div><!-- content -->
   </div><!-- unit-inner -->
 </article>

@@ -23,6 +23,7 @@ items:
     active_urls:
       - /open-source/
       - /open-source.html
+      - /open-source/isolation-forest/
 
   - id: publications
     label: Publications
@@ -32,7 +33,7 @@ items:
       - /publications.html
 
   - id: videos
-    label: Videos
+    label: Talks
     url: /videos/
     active_urls:
       - /videos/
